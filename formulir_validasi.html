@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir dengan Validasi JavaScript</title>
+    </head>
+<body>
+
+    <div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px;">
+        <h2>Formulir Pendaftaran</h2>
+        
+        <form name="myForm" onsubmit="return validateForm()">
+            
+            <label for="name">Nama:</label><br>
+            <input type="text" id="name" name="name" style="width: 100%; padding: 8px; margin-bottom: 10px;" required><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" style="width: 100%; padding: 8px; margin-bottom: 10px;" required><br>
+
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" style="width: 100%; padding: 8px; margin-bottom: 20px;" required><br>
+
+            <button type="submit" style="width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Kirim</button>
+        </form>
+        
+        <p id="error-message" style="color: red; margin-top: 15px;"></p>
+    </div>
+
+    <script>
+        function validateForm() {
+            // Ambil nilai dari input fields
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let password = document.getElementById('password').value;
+            let errorMessage = document.getElementById('error-message');
+            
+            // Bersihkan pesan error sebelumnya
+            errorMessage.textContent = '';
+
+            // 1. Validasi yg wajib diisi (Semua input)
+            if (name === "" || email === "" || password === "") {
+                errorMessage.textContent = "Semua field harus diisi.";
+                return false;
+            }
+
+            // 2. Validasi Format Email
+            // Menggunakan Regular Expression (Regex) sederhana untuk format standar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMessage.textContent = "Format email tidak valid (contoh: nama@domain.com).";
+                return false;
+            }
+
+            // 3. Validasi Panjang Password (minimal 8 karakter)
+            if (password.length < 8) {
+                errorMessage.textContent = "Password harus memiliki minimal 8 karakter.";
+                return false;
+            }
+
+            // Jika semua validasi lolos
+            alert("Formulir berhasil dikirim!");
+            return true;
+        }
+    </script>
+
+</body>
+</html>
